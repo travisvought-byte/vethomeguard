@@ -16,6 +16,16 @@ This site links to the guides and finders rather than copying them, so nothing i
 - The cannabis guides: `travisvought-byte/ohio-cannabis-directory` (the-reefer.com) and `travisvought-byte/OhioWeed` (ohioweed.org).
 - Bingo halls and partnership: `travisvought-byte/ohiobingo` (ohiobingo.org).
 
+### Sister guides
+
+Owner direction, November 28, 2026: the free guides link to each other by how visitors identify. The home
+page's guide grid has a card for each sister guide (Mobility Talk, Yoga Mom Talk, Nina's Map, Abuse of Office's
+Ohio rights page, The Reefer, Earth Rules and Find Bingo), each with its own `data-k` search words. Every page
+has a "More free guides" line in the footer (on `404.html`, under the links), marked `<!--related-->` …
+`<!--/related-->`, listing all eight guides: Veteran Resource Guide, Mobility Talk, Yoga Mom Talk, Nina's Map,
+Abuse of Office, The Reefer, Earth Rules and Find Bingo. The footers are written into each page, so change the
+line on every page together.
+
 ## Files
 
 - The pages are plain HTML at the top level, with `site.css` and small scripts beside them.
