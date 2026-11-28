@@ -25,7 +25,7 @@ This site links to the guides and finders rather than copying them, so nothing i
 
 ## fundraisers/
 
-`fundraisers/` is the Ohio community events directory, served at https://www.vethomeguard.org/fundraisers/. It is built in the `travisvought-byte/findfunds` repository; don't edit it here. To update it, run `python3 scripts/sync_to_vhg.py ../vethomeguard` in findfunds, open a pull request here and publish. Wix caps the whole site at 20 MiB, and that folder is most of it.
+`fundraisers/` is the Ohio community events directory, served at https://www.vethomeguard.org/fundraisers/. It is built in the `travisvought-byte/findfunds` repository; don't edit it here. To update it, run `python3 scripts/sync_to_vhg.py ../vethomeguard` in findfunds, open a pull request here and publish. Wix caps the whole site at 20 MiB, and that folder is most of it. Wix only serves a page when the address names its file, so links into the folder end in `index.html`, and a Wix redirect sends /fundraisers to /fundraisers/index.html.
 
 ## Publishing to Wix
 
