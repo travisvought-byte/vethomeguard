@@ -23,6 +23,10 @@ This site links to the guides and finders rather than copying them, so nothing i
   site's Wix client id. The forms on the pages send their entries to Wix Forms through it.
 - Wix serves its own `robots.txt` and `/sitemap.xml` in place of the files here. Keep them anyway.
 
+## fundraisers/
+
+`fundraisers/` is the Ohio community events directory, served at https://www.vethomeguard.org/fundraisers/. It is built in the `travisvought-byte/findfunds` repository; don't edit it here. To update it, run `python3 scripts/sync_to_vhg.py ../vethomeguard` in findfunds, open a pull request here and publish. Wix caps the whole site at 20 MiB, and that folder is most of it.
+
 ## Publishing to Wix
 
 Merging to `main` does not change the live site by itself.

@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.vethomeguard.org/sitemap.xml
+Sitemap: https://www.vethomeguard.org/fundraisers/sitemap.xml
