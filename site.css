@@ -201,3 +201,13 @@ footer.site .related{margin:24px 0 0;font-size:15px;line-height:1.6;color:#c9d4d
 .veh .veh-halo{stroke:Canvas}
 }
 @media print{.hero-art,.lost-art{display:none}}
+
+/* Dec 19, 2026: ZIP box into the guide, trust line, volunteer location note. */
+.zip-help{font-size:15px!important;margin:8px 0 0!important;color:#e3eaed}
+.zipgo + .search{margin-top:18px}
+.search input:focus-visible,.search .button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.trust{display:flex;gap:10px;align-items:flex-start;font-size:16px!important;margin:20px 0 0;color:#e3eaed;max-width:700px}
+.trust svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.trust a{color:#fff;font-weight:700}
+.where{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:17px;line-height:1.4}
+#form-title{scroll-margin-top:16px}

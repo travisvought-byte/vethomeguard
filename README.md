@@ -19,10 +19,10 @@ This site links to the guides and finders rather than copying them, so nothing i
 ### Sister guides
 
 Owner direction, November 28, 2026: the free guides link to each other by how visitors identify. The home
-page's guide grid has a card for each sister guide (Mobility Talk, Yoga Mom Talk, Nina's Map, Abuse of Office's
+page's guide grid has a card for each sister guide (Mobility Talk, Yoga Mom Talk, Nina's Map, Afromaps, Abuse of Office's
 Ohio rights page, The Reefer, Earth Rules and Find Bingo), each with its own `data-k` search words. Every page
 has a "More free guides" line in the footer (on `404.html`, under the links), marked `<!--related-->` …
-`<!--/related-->`, listing all eight guides: Veteran Resource Guide, Mobility Talk, Yoga Mom Talk, Nina's Map,
+`<!--/related-->`, listing all nine guides: Veteran Resource Guide, Mobility Talk, Yoga Mom Talk, Nina's Map, Afromaps,
 Abuse of Office, The Reefer, Earth Rules and Find Bingo. The footers are written into each page, so change the
 line on every page together.
 
