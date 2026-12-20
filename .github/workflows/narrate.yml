@@ -1,0 +1,33 @@
+name: Narrate audiobook
+
+# Runs on pushes to the audiobook branch only. Turns each script under audiobook/*/scripts into an MP3
+# with ElevenLabs and commits the audio back to the same branch. main and the Wix site are not touched.
+on:
+  push:
+    branches: [audiobook]
+    paths: ['audiobook/**/scripts/*.txt', 'scripts/narrate.py', '.github/workflows/narrate.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  narrate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get install -y ffmpeg >/dev/null
+      - name: Narrate
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVEN_LABS_API_KEY: ${{ secrets.ELEVEN_LABS_API_KEY }}
+          ELEVENLABS_KEY: ${{ secrets.ELEVENLABS_KEY }}
+          XI_API_KEY: ${{ secrets.XI_API_KEY }}
+          ELEVENLABS: ${{ secrets.ELEVENLABS }}
+        run: |
+          for d in audiobook/*/; do python3 scripts/narrate.py "$d/scripts" "$d/audio"; done
+      - name: Commit audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add audiobook
+          git diff --cached --quiet || git commit -m "Add narrated audio" && git push
