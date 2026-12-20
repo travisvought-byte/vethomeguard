@@ -1,5 +1,5 @@
 """Narrate each .txt in a folder to .mp3 with ElevenLabs. Skips files that already have audio."""
-import json, os, pathlib, subprocess, sys, urllib.request
+import json, os, pathlib, sys, urllib.request
 
 KEY = next((os.environ[k] for k in ("ELEVENLABS_API_KEY", "ELEVEN_LABS_API_KEY", "ELEVENLABS_KEY", "XI_API_KEY", "ELEVENLABS") if os.environ.get(k)), None)
 if not KEY:
@@ -29,14 +29,8 @@ for f in sorted(src.glob("*.txt")):
     if dest.exists():
         continue
     parts = chunks(f.read_text())
-    pieces = []
+    audio = b""
     for i, p in enumerate(parts):
-        piece = out / f"{f.stem}.part{i}.mp3"
-        piece.write_bytes(tts(p, parts[i-1][-500:] if i else "", parts[i+1][:500] if i + 1 < len(parts) else ""))
-        pieces.append(piece)
-    lst = out / "list.txt"
-    lst.write_text("".join(f"file '{p.name}'\n" for p in pieces))
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst.name, "-c", "copy", dest.name], cwd=out, check=True)
-    for p in pieces: p.unlink()
-    lst.unlink()
+        audio += tts(p, parts[i-1][-500:] if i else "", parts[i+1][:500] if i + 1 < len(parts) else "")
+    dest.write_bytes(audio)
     print("made", dest)
